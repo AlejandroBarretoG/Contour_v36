@@ -1,0 +1,333 @@
+/*
+ * Versión: v3.2
+ * Reseña de Cambios: Se ajusta el padding inferior del `.radius-group` a 8px para
+ * estandarizar toda la separación de los contenedores de inputs y lograr una
+ * apariencia visual completamente consistente.
+ */
+/* --- Global Styles & Variables --- */
+:root {
+    --purple: #833ab4;
+    --red: #fd1d1d;
+    --red-rgb: 253, 29, 29;
+    --yellow: #fcb045;
+    --border-color: #e0e0e0;
+    --background-color: #f8f9fa;
+    --card-background: #ffffff;
+    --text-primary: #333;
+    --text-secondary: #888;
+    --active-blue: #007bff;
+    --slider-border: #4A5568;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+/* --- ADVERTENCIA PARA NAVEGADORES NO COMPATIBLES --- */
+@supports not (corner-shape: superellipse(0)) {
+  body { all: unset !important; }
+  body::before {
+    content: "Tu navegador no soporta la propiedad 'corner-shape', necesaria para la función de Superelipse.";
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: black;
+    background-color: #ffcd33;
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 1rem 0;
+  }
+  body > * { display: none !important; }
+}
+
+.section-title {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.slider-value-display {
+    flex-basis: 45px;
+    flex-shrink: 0; 
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-primary);
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    padding: 4px 0;
+    line-height: normal; 
+}
+
+input[type="number"], input[type="text"], select {
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 13px;
+    background-color: var(--card-background);
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+input[type="text"] { text-align: left; }
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--active-blue);
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+input[type="range"]:focus {
+    outline: none;
+    border-color: initial;
+    box-shadow: none;
+}
+
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined', sans-serif !important;
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga' 1;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'liga';
+    vertical-align: middle;
+}
+
+/* --- Main Layout --- */
+.gradient-generator {
+    background-color: var(--card-background);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.preview-section {
+    height: auto; 
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-container { display: flex; flex-direction: column; gap: 0; }
+.setting-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; } 
+.setting-row label { font-size: 13px; color: var(--text-primary); flex-basis: 80px; flex-shrink: 0; }
+.setting-row select, .setting-row input { flex-grow: 1; }
+
+.custom-select { position: relative; flex-grow: 1; }
+.custom-select select { -webkit-appearance: none; -moz-appearance: none; appearance: none; padding-right: 30px; }
+.custom-select::after { content: ''; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); border: 5px solid transparent; border-top-color: var(--text-secondary); pointer-events: none; }
+
+/* --- Radius Group Styles --- */
+.radius-group { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; border: none; padding: 0 0 8px 0; border-radius: 6px; } /* CORREGIDO */
+.radius-group .radius-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+#radius-group .radius-main-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 0; }
+.radius-input-pair { display: flex; align-items: center; gap: 8px; }
+.radius-group .input-label { font-size: 13px; color: var(--text-primary); text-align: right; flex-basis: 80px; flex-shrink: 0; margin-bottom: 0; text-transform: none; }
+.radius-input-pair input[type="number"] { flex-grow: 1; }
+
+/* --- UI Buttons & Headers --- */
+.section-header { display: flex; justify-content: space-between; align-items: center; }
+.section-header > .section-title { margin-bottom: 0; }
+.header-buttons { display: flex; gap: 8px; align-items: center; }
+
+.layer-visualizer-btn { 
+    padding: 4px;
+    border: none; 
+    border-radius: 4px; 
+    background: none; 
+    cursor: pointer; 
+    line-height: 0; 
+    display: flex; 
+    align-items: center; 
+    gap: 0; 
+    color: var(--text-secondary); 
+    transition: all 0.2s ease-in-out; 
+    box-sizing: border-box;
+}
+.layer-visualizer-btn:not(.active):hover { background-color: #f0f0f0; }
+.layer-visualizer-btn.active { background-color: var(--active-blue); color: white; }
+.layer-visualizer-btn .material-symbols-outlined { font-size: 18px; vertical-align: middle; }
+.layer-visualizer-btn.active .material-symbols-outlined { color: white; }
+
+/* --- Preview & Handles --- */
+.preview-wrapper { width: 100%; position: relative; aspect-ratio: 1 / 1; }
+#preview-box {
+    width: 100%;
+    height: 100%; 
+    background-color: var(--purple);
+    border-radius: 50% / 50%; 
+    position: relative; 
+    overflow: hidden;
+    box-sizing: border-box; 
+    transition: border-radius 0.3s, clip-path 0.3s, corner-shape 0.3s;
+}
+.handle {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background-color: var(--active-blue);
+    border: 2px solid white;
+    border-radius: 50%;
+    pointer-events: all;
+    cursor: grab;
+    z-index: 10;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.1s;
+    display: none;
+    transform: translate(-50%, -50%);
+}
+.handle:hover { background-color: white; border-color: var(--active-blue); transform: translate(-50%, -50%) scale(1.2); }
+.handle:active { cursor: grabbing; }
+
+body.mode-advanced [data-handle-advanced] { display: block; }
+body.mode-simple [data-handle-simple] { display: block; }
+
+[data-handle-advanced="tlh"], [data-handle-advanced="trh"], [data-handle-simple="top"], [data-handle-simple="bottom"] { cursor: ew-resize; }
+[data-handle-advanced="tlv"], [data-handle-advanced="trv"], [data-handle-advanced="blv"], [data-handle-advanced="brv"], [data-handle-simple="left"], [data-handle-simple="right"] { cursor: ns-resize; }
+
+/* Handle Colors */
+[data-handle-advanced="tlh"], [data-handle-advanced="tlv"] { background-color: #00b300; }
+[data-handle-advanced="tlh"]:hover, [data-handle-advanced="tlv"]:hover { border-color: #00b300; }
+[data-handle-advanced="trh"], [data-handle-advanced="trv"] { background-color: #ff9900; }
+[data-handle-advanced="trh"]:hover, [data-handle-advanced="trv"]:hover { border-color: #ff9900; }
+[data-handle-advanced="brh"], [data-handle-advanced="brv"] { background-color: var(--red); }
+[data-handle-advanced="brh"]:hover, [data-handle-advanced="brv"]:hover { border-color: var(--red); }
+
+/* --- Design Palette --- */
+.design-list {
+    gap: 2px;
+}
+.design-swatch {
+    border: 1px solid var(--border-color);
+    padding: 2px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+.swatch-preview {
+    width: 100%;
+    height: 100%;
+}
+.design-swatch.active-design {
+    border-color: var(--active-blue);
+    box-shadow: 0 0 0 2px var(--active-blue) !important;
+}
+
+/* --- Radius Mode Toggle --- */
+.radius-mode-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 12px;
+    background-color: #f0f0f0;
+    border-radius: 6px;
+    padding: 2px;
+}
+.radius-mode-toggle .layer-visualizer-btn {
+    flex-grow: 1;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 10px;
+    background-color: transparent;
+    color: var(--text-secondary);
+    justify-content: center;
+}
+.radius-mode-toggle .layer-visualizer-btn.active {
+    background-color: var(--active-blue);
+    color: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.radius-mode-toggle .layer-visualizer-btn:not(.active):hover {
+    background-color: transparent;
+    color: var(--text-primary);
+}
+
+/* --- CSS Output Box --- */
+.css-output-box {
+    position: relative;
+    background-color: #f5f5f5;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin-top: 12px;
+}
+.css-output-box .css-code {
+    display: block;
+    padding: 12px 48px 12px 12px;
+    font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
+    font-size: 13px;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+.css-output-box .copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    padding: 4px 8px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: all 0.2s ease-in-out;
+}
+.css-output-box:hover .copy-btn {
+    opacity: 1;
+    background-color: #e0e0e0;
+}
+.copy-btn:hover {
+    background-color: #c0c0c0 !important;
+}
+
+/* --- ESTILOS PARA SLIDERS --- */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #e0e0e0;
+    border-radius: 3px;
+    outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border: 2px solid var(--active-blue);
+    border-radius: 50%;
+    cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: white;
+    border: 2px solid var(--active-blue);
+    border-radius: 50%;
+    cursor: pointer;
+}
